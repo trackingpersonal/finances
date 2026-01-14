@@ -317,6 +317,142 @@
         .pill-dot.shopping { background: #c4b8d8; }
         .pill-dot.other { background: #9db897; }
 
+        /* Monthly Calendar */
+        .month-calendar-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .month-nav button {
+            background: #f5f5f5;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .month-nav button:hover {
+            background: #eee;
+        }
+
+        .month-nav .current-month {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .calendar-header div {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #888;
+            padding: 8px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day {
+            min-height: 70px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-day.empty {
+            background: #fafafa;
+            border-color: transparent;
+        }
+
+        .calendar-day.has-data {
+            background: #f8fff8;
+            border-color: #d4f0d4;
+        }
+
+        .calendar-day .day-num {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .calendar-day .day-in {
+            color: #22c55e;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        .calendar-day .day-out {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .month-totals {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .month-totals span {
+            font-weight: 600;
+        }
+
+        .month-totals .total-in { color: #22c55e; }
+        .month-totals .total-out { color: #dc2626; }
+
+        /* This Week Summary */
+        .week-summary {
+            background: #f8fff8;
+            border: 1px solid #d4f0d4;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #1a1a1a;
+        }
+
+        .week-summary .week-label {
+            color: #666;
+        }
+
+        .week-summary .week-amount {
+            font-weight: 700;
+            color: #22c55e;
+        }
+
+        .week-summary .week-count {
+            color: #888;
+            margin-left: auto;
+        }
+
         footer {
             text-align: center;
             color: #ccc;
@@ -353,7 +489,7 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>Good morning, Lana 👋</h1>
+            <h1 id="greeting">Good morning, Lana 👋</h1>
         </div>
 
         <!-- Total -->
@@ -378,7 +514,7 @@
             </div>
         </div>
 
-        <!-- Main Content -->
+        <!-- Main Content - Top Row -->
         <div class="main-grid">
             <div class="left-content">
                 <!-- Monthly Financial Rhythm -->
@@ -386,13 +522,6 @@
                     <div class="card-title">Monthly Financial Rhythm</div>
                     <div class="rhythm-bars" id="rhythmBars">
                     </div>
-                </div>
-
-                <!-- Expenses Section -->
-                <div class="card">
-                    <div class="card-title">Expenses</div>
-                    <div id="expensesList"></div>
-                    <div class="category-pills" id="categoryPills"></div>
                 </div>
             </div>
 
@@ -412,7 +541,42 @@
                     </div>
                     <div class="health-note">Based on your transaction data</div>
                 </div>
+            </div>
+        </div>
 
+        <!-- This Week Summary -->
+        <div class="week-summary">
+            <span class="week-label">This week:</span>
+            <span class="week-amount" id="weekAmount">$0</span>
+            <span class="week-count" id="weekCount">0 payments</span>
+        </div>
+
+        <!-- Monthly Calendar -->
+        <div class="month-calendar-card">
+            <div class="month-nav">
+                <button id="prevMonth">&larr;</button>
+                <span class="current-month" id="currentMonthLabel">January 2026</span>
+                <button id="nextMonth">&rarr;</button>
+            </div>
+            <div class="calendar-header">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="month-totals" id="monthTotals"></div>
+        </div>
+
+        <!-- Main Content - Bottom Row -->
+        <div class="main-grid">
+            <div class="left-content">
+                <!-- Expenses Section -->
+                <div class="card">
+                    <div class="card-title">Expenses</div>
+                    <div id="expensesList"></div>
+                    <div class="category-pills" id="categoryPills"></div>
+                </div>
+            </div>
+
+            <div class="right-content">
                 <!-- Recent Income -->
                 <div class="card">
                     <div class="card-title">Recent income</div>
@@ -422,7 +586,7 @@
         </div>
 
         <footer>
-            Last updated: December 16, 2025
+            Last updated: January 14, 2026
         </footer>
     </div>
 
@@ -433,16 +597,31 @@
 
         // INCOME: Add patient payments here
         const incomeData = [
+            { date: "2026-01-06", description: "Cash from clinic", amount: 660.00 },
+            { date: "2026-01-06", description: "Cash from patient abroad", amount: 1000.00 },
+            { date: "2026-01-08", description: "Cash from clinic", amount: 200.00 },
+            { date: "2026-01-09", description: "Patient payment", amount: 360.00 },
+            { date: "2026-01-09", description: "Cash", amount: 90.00 },
+            { date: "2026-01-09", description: "Taptap send", amount: 100.00 },
         ];
 
         // EXPENSES: Add bills and purchases here
         const expensesData = [
-            { date: "2025-12-16", description: "Dentist", category: "bill", amount: 250.00 },
         ];
 
         // ============================================
         // END OF DATA SECTION
         // ============================================
+
+        // Set greeting based on time of day
+        const hour = new Date().getHours();
+        let greetingText = 'Good morning';
+        if (hour >= 12 && hour < 17) {
+            greetingText = 'Good afternoon';
+        } else if (hour >= 17) {
+            greetingText = 'Good evening';
+        }
+        document.getElementById('greeting').textContent = greetingText + ', Lana 👋';
 
         // Helper functions
         function formatCurrency(amount) {
@@ -465,6 +644,31 @@
         document.getElementById('totalIncome').textContent = formatCurrency(totalIncome);
         document.getElementById('totalExpense').textContent = formatCurrency(totalExpenses);
         document.getElementById('totalBalance').textContent = (balance < 0 ? '-' : '') + formatCurrency(balance);
+
+        // This Week Summary
+        const today = new Date();
+        const dayOfWeek = today.getDay();
+        const startOfWeek = new Date(today);
+        startOfWeek.setDate(today.getDate() - dayOfWeek);
+        startOfWeek.setHours(0, 0, 0, 0);
+
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 6);
+        endOfWeek.setHours(23, 59, 59, 999);
+
+        let weekTotal = 0;
+        let weekPayments = 0;
+
+        incomeData.forEach(item => {
+            const itemDate = new Date(item.date);
+            if (itemDate >= startOfWeek && itemDate <= endOfWeek) {
+                weekTotal += item.amount;
+                weekPayments++;
+            }
+        });
+
+        document.getElementById('weekAmount').textContent = formatCurrency(weekTotal);
+        document.getElementById('weekCount').textContent = weekPayments + (weekPayments === 1 ? ' payment' : ' payments');
 
         // Monthly Financial Rhythm
         const rhythmBars = document.getElementById('rhythmBars');
@@ -557,7 +761,7 @@
         if (incomeData.length === 0) {
             incomeList.innerHTML = '<div class="empty-state">No income recorded yet</div>';
         } else {
-            const sortedIncome = [...incomeData].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            const sortedIncome = [...incomeData].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
             sortedIncome.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'transaction-item';
@@ -621,6 +825,109 @@
         if (Object.keys(categoryTotals).length === 0) {
             categoryPills.style.display = 'none';
         }
+
+        // Monthly Calendar
+        let currentTableMonth = new Date().getMonth();
+        let currentTableYear = new Date().getFullYear();
+
+        function getDaysInMonth(year, month) {
+            return new Date(year, month + 1, 0).getDate();
+        }
+
+        function getFirstDayOfMonth(year, month) {
+            return new Date(year, month, 1).getDay();
+        }
+
+        function renderCalendar() {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+
+            document.getElementById('currentMonthLabel').textContent =
+                monthNames[currentTableMonth] + ' ' + currentTableYear;
+
+            const daysInMonth = getDaysInMonth(currentTableYear, currentTableMonth);
+            const firstDay = getFirstDayOfMonth(currentTableYear, currentTableMonth);
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            // Calculate daily totals
+            const dailyIn = {};
+            const dailyOut = {};
+
+            incomeData.forEach(item => {
+                const d = new Date(item.date);
+                if (d.getFullYear() === currentTableYear && d.getMonth() === currentTableMonth) {
+                    const day = d.getDate();
+                    dailyIn[day] = (dailyIn[day] || 0) + item.amount;
+                }
+            });
+
+            expensesData.forEach(item => {
+                const d = new Date(item.date);
+                if (d.getFullYear() === currentTableYear && d.getMonth() === currentTableMonth) {
+                    const day = d.getDate();
+                    dailyOut[day] = (dailyOut[day] || 0) + item.amount;
+                }
+            });
+
+            let monthTotalIn = 0;
+            let monthTotalOut = 0;
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'calendar-day empty';
+                grid.appendChild(empty);
+            }
+
+            // Days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const inAmt = dailyIn[day] || 0;
+                const outAmt = dailyOut[day] || 0;
+                monthTotalIn += inAmt;
+                monthTotalOut += outAmt;
+
+                const hasData = inAmt > 0 || outAmt > 0;
+
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day' + (hasData ? ' has-data' : '');
+
+                let html = `<div class="day-num">${day}</div>`;
+                if (inAmt > 0) html += `<div class="day-in">+$${inAmt.toLocaleString()}</div>`;
+                if (outAmt > 0) html += `<div class="day-out">-$${outAmt.toLocaleString()}</div>`;
+
+                dayDiv.innerHTML = html;
+                grid.appendChild(dayDiv);
+            }
+
+            // Month totals
+            const totalsDiv = document.getElementById('monthTotals');
+            totalsDiv.innerHTML = `
+                <div>In: <span class="total-in">+$${monthTotalIn.toLocaleString()}</span></div>
+                <div>Out: <span class="total-out">-$${monthTotalOut.toLocaleString()}</span></div>
+                <div>Net: <span style="color: ${monthTotalIn - monthTotalOut >= 0 ? '#22c55e' : '#dc2626'}">$${(monthTotalIn - monthTotalOut).toLocaleString()}</span></div>
+            `;
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentTableMonth--;
+            if (currentTableMonth < 0) {
+                currentTableMonth = 11;
+                currentTableYear--;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentTableMonth++;
+            if (currentTableMonth > 11) {
+                currentTableMonth = 0;
+                currentTableYear++;
+            }
+            renderCalendar();
+        });
+
+        renderCalendar();
     </script>
 </body>
 </html>
